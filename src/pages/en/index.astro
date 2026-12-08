@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { orgJsonLd, websiteJsonLd } from '../../lib/seo';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PropertyCard from '../../components/PropertyCard.astro';
 import NewsList from '../../components/NewsList.astro';
@@ -30,7 +31,7 @@ const businesses = [
   { no: '04', title: 'Occupational Health', desc: 'Supporting healthy workplaces and the wellbeing of working people with specialist expertise.' },
 ];
 ---
-<BaseLayout lang="en" title="Glocal Commune LLC | Global vision, local roots." description="Glocal Commune LLC official site. Lodging, housing, multicultural community and occupational health in Yamanashi, Japan.">
+<BaseLayout langs={['ja','en','zh']} jsonLd={[orgJsonLd(), websiteJsonLd('en')]} lang="en" title="Glocal Commune LLC | Global vision, local roots.">
   <section class="hero">
     <div class="hero-bg" style="background-image:url('/images/gfk/hero.jpg')"></div>
     <div class="hero-inner">

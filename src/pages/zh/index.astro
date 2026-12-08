@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { orgJsonLd, websiteJsonLd } from '../../lib/seo';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PropertyCard from '../../components/PropertyCard.astro';
 import NewsList from '../../components/NewsList.astro';
@@ -30,7 +31,7 @@ const businesses = [
   { no: '04', title: '職業衛生事業', desc: '以專業知識支援工作者的健康，協助打造健康的工作環境。' },
 ];
 ---
-<BaseLayout lang="zh" title="合同会社 Glocal Commune｜放眼世界，扎根在地。" description="Glocal Commune 官方網站。位於日本山梨縣，從事住宿、租賃住宅、多元文化共生與職業衛生事業。">
+<BaseLayout langs={['ja','en','zh']} jsonLd={[orgJsonLd(), websiteJsonLd('zh')]} lang="zh" title="合同会社 Glocal Commune｜放眼世界，扎根在地。">
   <section class="hero">
     <div class="hero-bg" style="background-image:url('/images/gfk/hero.jpg')"></div>
     <div class="hero-inner">

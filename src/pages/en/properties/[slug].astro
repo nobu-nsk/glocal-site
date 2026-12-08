@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PropertyLP from '../../../components/PropertyLP.astro';
+import { lodgingJsonLd, faqJsonLd, breadcrumbJsonLd, langPrefix } from '../../../lib/seo';
 import InstagramFeed from '../../../components/InstagramFeed.astro';
 
 export async function getStaticPaths() {
@@ -41,6 +42,8 @@ const t = {
   operatorValue: 'Glocal Commune LLC',
   contactLabel: 'Contact',
   contactHref: '/en/contact/',
+  faqHeading: 'Frequently Asked Questions',
+  faq: e.faq || [],
   bookingNote: '',
   booking: {
     heading: e.booking?.heading || 'Reservation & Inquiry',
@@ -48,8 +51,20 @@ const t = {
     bookingLabel: e.booking?.bookingLabel || 'Book now',
   },
 };
+// --- SEO / AI向け: 説明文・hreflang・構造化データ ---
+const description = e.seoDescription || e.summary;
+const langs = ['ja', ...(d.en ? ['en'] : []), ...(d.zh ? ['zh'] : [])];
+const jsonLd = [
+  isStay && lodgingJsonLd(d, { title: e.title, description, amenities: e.amenities }, 'en', p.id),
+  faqJsonLd(t.faq),
+  breadcrumbJsonLd([
+    { name: 'Home', path: langPrefix('en') + '/' },
+    ...(isStay ? [{ name: 'Stay', path: '/en/stay/' }] : []),
+    { name: e.title, path: `${langPrefix('en')}/properties/${p.id}/` },
+  ]),
+];
 ---
-<BaseLayout lang="en" title={`${e.title} | Glocal Commune`} description={e.summary}>
+<BaseLayout lang="en" title={`${e.title} | Glocal Commune`} description={description} langs={langs} image={d.hero.image} jsonLd={jsonLd}>
   <PropertyLP data={d} t={t} />
   {d.instagramWidgetId && <InstagramFeed lang="en" widgetId={d.instagramWidgetId} />}
 </BaseLayout>

@@ -50,18 +50,18 @@ amenities:
   - { icon: '◎', label: 'モニタ付インターホン' }
   - { icon: '✎', label: '社宅利用可' }
 location:
-  address: 山梨県北杜市長坂町長坂上条2239
-  mapEmbed: https://www.google.com/maps?q=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8C%97%E6%9D%9C%E5%B8%82%E9%95%B7%E5%9D%82%E7%94%BA%E9%95%B7%E5%9D%82%E4%B8%8A%E6%9D%A12239&output=embed
+  address: ''
+  mapEmbed: ''
 info:
   - { label: '交通', value: 'JR中央本線 長坂駅 徒歩18分' }
-  - { label: '募集状況', value: '入居中（空室時にご案内します）' }
+  - { label: '入居可能時期', value: '空室時にご案内' }
   - { label: '取引態様', value: '貸主' }
 specs:
-  - { label: '物件種別', value: '貸テラスハウス（メゾネット・角部屋／1棟2戸のうちA棟）' }
   - { label: '募集状況', value: '入居中（空室時にご案内）' }
-  - { label: '賃料', value: '120,000円／月' }
+  - { label: '物件種別', value: '貸テラスハウス（メゾネット・角部屋）' }
+  - { label: '賃料', value: '―' }
   - { label: '管理費・共益費', value: 'なし' }
-  - { label: '敷金 / 礼金', value: '各1ヶ月' }
+  - { label: '敷金 / 礼金', value: '―' }
   - { label: '保証金・敷引', value: 'なし' }
   - { label: '間取り', value: '2SLDK（LDK10.5／洋7.5／洋6.0）＋ロフト9.1㎡' }
   - { label: '専有面積', value: '71.00㎡（別途バルコニー2.5㎡）' }
@@ -69,6 +69,7 @@ specs:
   - { label: '築年月', value: '2025年1月（築浅）' }
   - { label: '駐車場', value: '有・無料（2台分）／バイク・駐輪場なし' }
   - { label: '契約期間', value: '2年（更新料：新賃料1ヶ月）' }
+  - { label: '入居可能時期', value: '―（空室時にご案内）' }
   - { label: 'その他一時金', value: '初回保証料60,000円／継続保証料1,300円・月' }
   - { label: '賃貸保証 / 保証人', value: '保証会社（株式会社Casa）加入要／保証人不要' }
   - { label: '損害保険', value: '加入不要' }
@@ -81,4 +82,5 @@ booking:
   heading: 空室のお問い合わせ
   lead: 現在入居中です。空室時のご案内・キャンセル待ち・将来の募集のご相談は、貸主の合同会社グローカルコミューンが直接承ります。お気軽にお問い合わせください。
   contact: /#contact
+seoDescription: "グローカル長坂は、山梨県北杜市長坂町（八ヶ岳南麓）の築浅テラスハウス賃貸。2SLDK＋ロフト、専用庭・駐車2台付き。貸主は合同会社グローカルコミューン。現在入居中、空室時にご案内します。"
 ---

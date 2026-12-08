@@ -20,6 +20,10 @@ const localized = z.object({
   booking: z
     .object({ heading: z.string(), lead: z.string(), bookingLabel: z.string().optional() })
     .optional(),
+  // よくあるご質問（その言語版）。ページ表示と構造化データ(FAQPage)の両方に使う。
+  faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+  // 検索結果・AI向けの説明文（未指定なら summary を使用）
+  seoDescription: z.string().optional(),
 });
 
 // 物件・施設コレクション。1物件＝1つの .md ファイル（src/content/properties/）。
@@ -80,6 +84,21 @@ const properties = defineCollection({
         contact: z.string().optional(),
       })
       .default({}),
+    // よくあるご質問。ページ表示と構造化データ(FAQPage)の両方に使う。事実だけを書く。
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    // 検索結果・AI向けの説明文（未指定なら summary を使用）
+    seoDescription: z.string().optional(),
+    // 機械可読な基本情報（構造化データ LodgingBusiness 用）。info の表記と必ず揃えること。
+    facts: z
+      .object({
+        checkin: z.string().optional(), // 'HH:MM'
+        checkout: z.string().optional(), // 'HH:MM'
+        maxGuests: z.number().optional(),
+        bedrooms: z.number().optional(),
+        petsAllowed: z.boolean().optional(),
+        geo: z.object({ lat: z.number(), lng: z.number() }).optional(),
+      })
+      .optional(),
     // 多言語版（任意）。en=英語、zh=繁体中文。
     en: localized.optional(),
     zh: localized.optional(),

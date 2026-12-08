@@ -17,7 +17,7 @@ const items = all
     href: n.data.body ? `/news/${n.id}/` : n.data.link || null,
   }));
 ---
-<BaseLayout title={`${ui.title} ｜ 合同会社グローカルコミューン`} description={ui.lead}>
+<BaseLayout langs={['ja','en','zh']} title={`${ui.title} ｜ 合同会社グローカルコミューン`} description={ui.lead}>
   <section class="listing-hero">
     <div class="wrap">
       <div class="eyebrow">{ui.eyebrow}</div>

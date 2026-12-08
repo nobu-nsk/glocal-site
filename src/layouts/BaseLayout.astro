@@ -3,8 +3,24 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { GA4_ID } from '../consts';
-const { title, description = '合同会社グローカルコミューン公式サイト', lang = 'ja' } = Astro.props;
+import { SITE, langPrefix, hreflangOf } from '../lib/seo';
+const DEFAULT_DESC: Record<string, string> = {
+  ja: '合同会社グローカルコミューンは山梨県甲府市の会社です。富士河口湖・春日居温泉・甲斐で一棟貸しの宿を運営し、賃貸・住まい、多文化共生、産業衛生の事業に取り組んでいます。',
+  en: 'Glocal Commune LLC is based in Kofu, Yamanashi, Japan. We run private whole-house stays near Mt. Fuji (Lake Kawaguchi), Kasugai Onsen and Kai, plus housing, multicultural community and occupational health services.',
+  zh: 'Glocal Commune 位於日本山梨縣甲府市，在富士河口湖、春日居溫泉與甲斐經營整棟包租住宿，並從事租賃住宅、多元文化共生與職業衛生事業。',
+};
+// langs: このページが存在する言語（hreflang 用）。jsonLd: 構造化データ（オブジェクトの配列）。image: SNS・AI向けの代表画像。
+const { title, lang = 'ja', langs = [lang], jsonLd = [], image = '/images/gfk/hero.jpg', ogType = 'website' } = Astro.props;
+const description = Astro.props.description || DEFAULT_DESC[lang] || DEFAULT_DESC.ja;
 const htmlLang = lang === 'zh' ? 'zh-Hant' : lang;
+// 言語プレフィックスを除いた共通パス（/en/stay/ → /stay/）
+const basePath = Astro.url.pathname.replace(/^\/(en|zh)(?=\/)/, '') || '/';
+const canonical = SITE + Astro.url.pathname;
+const alternates = (langs as string[]).map((l) => ({ hreflang: hreflangOf(l), href: SITE + langPrefix(l) + basePath }));
+const xDefault = SITE + ((langs as string[]).includes('ja') ? '' : langPrefix((langs as string[])[0])) + basePath;
+const ogImage = image ? (image.startsWith('http') ? image : SITE + image) : '';
+const ogLocale = { ja: 'ja_JP', en: 'en_US', zh: 'zh_TW' }[lang as string] || 'ja_JP';
+const ldList = (jsonLd as any[]).filter(Boolean);
 ---
 <!DOCTYPE html>
 <html lang={htmlLang}>
@@ -13,6 +29,18 @@ const htmlLang = lang === 'zh' ? 'zh-Hant' : lang;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {alternates.length > 1 && alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    {alternates.length > 1 && <link rel="alternate" hreflang="x-default" href={xDefault} />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={lang === 'ja' ? '合同会社グローカルコミューン' : 'Glocal Commune'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    {ldList.map((ld) => <script type="application/ld+json" is:inline set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />)}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

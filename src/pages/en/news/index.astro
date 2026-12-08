@@ -17,7 +17,7 @@ const items = all
     href: n.data.en.body ? `/en/news/${n.id}/` : n.data.link || null,
   }));
 ---
-<BaseLayout lang="en" title={`${ui.title} | Glocal Commune`} description={ui.lead}>
+<BaseLayout langs={['ja','en','zh']} lang="en" title={`${ui.title} | Glocal Commune`} description={ui.lead}>
   <section class="listing-hero">
     <div class="wrap">
       <div class="eyebrow">{ui.eyebrow}</div>

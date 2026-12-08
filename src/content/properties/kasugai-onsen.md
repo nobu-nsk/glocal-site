@@ -71,6 +71,17 @@ booking:
   lead: 空室状況の確認・ご予約は各予約サイトより承っております。お気軽にお問い合わせください。
   airbnb: https://www.airbnb.jp/rooms/1040374827310530994
   contact: /#contact
+facts: { checkin: '15:00', checkout: '11:00', maxGuests: 7, bedrooms: 4 }
+seoDescription: "グローカル春日居温泉は、山梨県笛吹市春日居町にある4LDKの一棟貸しヴィラ。石和・春日居温泉の源泉を引いた専用温泉風呂、フルキッチン、無料駐車場2台、高速Wi-Fi付き。最大7名。"
+faq:
+  - { q: "グローカル春日居温泉はどんな宿ですか？", a: "山梨県笛吹市春日居町の静かな住宅街にある、4LDKの一棟貸しヴィラです。石和・春日居温泉の源泉を引いた専用の温泉風呂があります。運営は合同会社グローカルコミューンです。" }
+  - { q: "温泉は貸切で入れますか？", a: "はい。石和・春日居温泉の源泉を引き込んだ専用の温泉風呂で、他のお客さまと共用しないため、滞在中は好きな時間に何度でもご利用いただけます。" }
+  - { q: "何名まで宿泊できますか？", a: "最大7名さままでご宿泊いただけます。寝室は4室、寝具はクイーンベッド1台・セミダブルベッド2台・布団3組です。" }
+  - { q: "チェックイン・チェックアウトの時間は？", a: "チェックインは15:00から（セルフチェックイン）、チェックアウトは11:00までです。" }
+  - { q: "駐車場はありますか？", a: "無料駐車場が2台分あります。" }
+  - { q: "ワーケーションに使えますか？", a: "高速Wi-Fiとワークスペースを備えており、ワーケーションにもご利用いただけます。フルキッチンと洗濯機があるため連泊にも向いています。" }
+  - { q: "利用上の注意はありますか？", a: "静かな住宅街にあるため、夜間の音楽や大きな声にはご配慮をお願いしています。" }
+  - { q: "予約はどこからできますか？", a: "Airbnbの掲載ページからご予約いただけます。ご不明な点は当サイトのお問い合わせフォームからご連絡ください。" }
 en:
   title: Glocal Kasugai Onsen
   summary: A whole-house villa with a private hot-spring bath, in the land of fruit and wine.
@@ -132,6 +143,16 @@ en:
     heading: A restful holiday with the hot spring.
     lead: Check availability and book through our listing sites. Feel free to get in touch.
     bookingLabel: Book on Airbnb
+  seoDescription: "Glocal Kasugai is a 4-bedroom private whole-house villa in Kasugai, Fuefuki, Yamanashi, Japan, with a private bath fed by the Isawa-Kasugai hot spring, full kitchen, free parking for 2 cars and fast Wi-Fi. Sleeps up to 7."
+  faq:
+    - { q: "What kind of place is Glocal Kasugai?", a: "It is a private whole-house villa (4LDK) in a quiet residential area of Kasugai, Fuefuki City, Yamanashi Prefecture, Japan. It has a private bath fed by the Isawa-Kasugai hot spring source. It is operated by Glocal Commune LLC." }
+    - { q: "Is the hot-spring bath private?", a: "Yes. The bath draws water from the Isawa-Kasugai hot spring source and is for your group only, so you can bathe at any time, as often as you like." }
+    - { q: "How many guests can stay?", a: "Up to 7 guests. There are 4 bedrooms, with 1 queen bed, 2 semi-double beds and 3 futon sets." }
+    - { q: "What are the check-in and check-out times?", a: "Check-in is from 3:00 PM (self check-in). Check-out is by 11:00 AM." }
+    - { q: "Is there parking?", a: "Yes, free parking for 2 cars." }
+    - { q: "Is it suitable for remote work?", a: "Yes. The villa has fast Wi-Fi and a workspace. A full kitchen and washing machine make it comfortable for longer stays." }
+    - { q: "Are there any house rules to know?", a: "The villa is in a quiet residential area, so please keep music and voices down at night." }
+    - { q: "How do I book?", a: "You can book through the Airbnb listing. For questions, please use the contact form on this site." }
 zh:
   title: Glocal 春日居溫泉
   summary: 引入溫泉源泉的私人湯屋，位於水果與葡萄酒之鄉的整棟包租別墅。
@@ -193,4 +214,14 @@ zh:
     heading: 與溫泉共度的放鬆假期。
     lead: 空房確認與預約請透過各預約網站。歡迎隨時與我們聯繫。
     bookingLabel: 在 Airbnb 預約
+  seoDescription: "Glocal 春日居溫泉位於日本山梨縣笛吹市春日居町，是4LDK的整棟包租別墅。設有引入石和・春日居溫泉源泉的專用溫泉浴池、全功能廚房、2個免費停車位與高速 Wi-Fi。最多可住7人。"
+  faq:
+    - { q: "Glocal 春日居溫泉是什麼樣的住宿？", a: "位於日本山梨縣笛吹市春日居町寧靜住宅區的4LDK整棟包租別墅，設有引入石和・春日居溫泉源泉的專用溫泉浴池。由合同会社 Glocal Commune 經營。" }
+    - { q: "溫泉是私人專用的嗎？", a: "是的。浴池引入石和・春日居溫泉的源泉，僅供您一組客人使用，住宿期間可隨時、不限次數享用。" }
+    - { q: "最多可以住幾個人？", a: "最多可住7人。共有4間臥室，寢具為 Queen 床1張、小型雙人床2張與被褥3組。" }
+    - { q: "入住與退房時間是幾點？", a: "入住時間為15:00起（自助入住），退房時間為11:00前。" }
+    - { q: "有停車位嗎？", a: "有2個免費停車位。" }
+    - { q: "適合工作度假嗎？", a: "適合。備有高速 Wi-Fi 與工作空間，並設有全功能廚房與洗衣機，連泊也很舒適。" }
+    - { q: "有什麼住宿須知？", a: "由於位於寧靜的住宅區，夜間請留意音樂與談話音量。" }
+    - { q: "如何預約？", a: "可透過 Airbnb 頁面預約。如有疑問，請使用本站的聯絡表單。" }
 ---

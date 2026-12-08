@@ -15,8 +15,9 @@ const d = n.data;
 const ui = NEWS_UI.ja;
 const dt = d.date;
 const dateStr = `${dt.getFullYear()}.${String(dt.getMonth() + 1).padStart(2, '0')}.${String(dt.getDate()).padStart(2, '0')}`;
+const langs = [...(d.body?.length ? ['ja'] : []), ...(d.en?.body?.length ? ['en'] : []), ...(d.zh?.body?.length ? ['zh'] : [])];
 ---
-<BaseLayout title={`${d.title} ｜ 合同会社グローカルコミューン`} description={d.summary || d.title}>
+<BaseLayout langs={langs} ogType="article" image={d.images?.[0] || d.image || '/images/gfk/hero.jpg'} title={`${d.title} ｜ 合同会社グローカルコミューン`} description={d.summary || d.title}>
   <article class="post">
     <div class="wrap narrow">
       <div class="post-head reveal">

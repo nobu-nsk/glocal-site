@@ -1,0 +1,6 @@
+# AIクローラーの許可・拒否は Cloudflare の管理 robots.txt 側で制御している（このファイルの前に自動で付加される）。
+# ここにはサイトマップの場所だけを書く。
+User-agent: *
+Allow: /
+
+Sitemap: https://www.glocal-commune.com/sitemap.xml

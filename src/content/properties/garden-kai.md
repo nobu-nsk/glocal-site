@@ -72,6 +72,18 @@ booking:
   bookingUrl: https://tripto.jp/facilities/896
   bookingLabel: TRIPTOで予約する
   contact: /#contact
+facts: { checkin: '15:00', checkout: '12:00', maxGuests: 6, bedrooms: 3, petsAllowed: true }
+seoDescription: "グローカルガーデン甲斐は、山梨県甲斐市にある3LDKの半平屋別荘。自然農法の大きなガーデン、吹き抜けLDK、プロジェクター付き。原則5連泊からの長期滞在向けで、ペット同伴可。最大6名。"
+faq:
+  - { q: "グローカルガーデン甲斐はどんな施設ですか？", a: "山梨県甲斐市團子新居にある、3LDKの半平屋の別荘です。自然農法で果樹や野菜を育てる大きなガーデンに囲まれた一軒家で、長期滞在やリゾート賃貸としてご利用いただけます。運営は合同会社グローカルコミューンです。" }
+  - { q: "何泊から利用できますか？", a: "原則5連泊からのご利用です。7泊以上・28泊以上の長期割引があります。短期のご利用はお問い合わせください。" }
+  - { q: "何名まで宿泊できますか？", a: "最大6名さままでご宿泊いただけます。3LDKで寝室は3室です。" }
+  - { q: "ペットと一緒に泊まれますか？", a: "はい、ペット同伴可です。館内は全面禁煙です。" }
+  - { q: "チェックイン・チェックアウトの時間は？", a: "チェックインは15:00から、チェックアウトは12:00までです。" }
+  - { q: "アクセスを教えてください。", a: "中央自動車道 双葉スマートICから約7分、JR塩崎駅から約5分です。駐車場があります。" }
+  - { q: "ワーケーションに使えますか？", a: "高速Wi-Fiと、仕事部屋として使える独立した洋室があります。プロジェクター（Netflix等に対応）もあり、研修やリトリートにもご利用いただけます。" }
+  - { q: "ガーデンは自由に使えますか？", a: "ガーデンは自由に散策いただけます。季節によっては収穫体験もできます。自然が多く、虫が出やすい環境です。" }
+  - { q: "予約はどこからできますか？", a: "TRIPTOの掲載ページからご予約いただけます。長期滞在・リゾート賃貸のご相談は当サイトのお問い合わせフォームから承ります。" }
 en:
   title: Glocal Garden Kai
   summary: A single-story villa with a vaulted living room, set in a large natural-farming garden. From 5 nights.
@@ -135,6 +147,17 @@ en:
     heading: Live a while, in the garden.
     lead: We also welcome inquiries about longer stays and resort rental (from 5 nights). Feel free to get in touch.
     bookingLabel: Book on TRIPTO
+  seoDescription: "Glocal Garden Kai is a 3-bedroom house in Kai, Yamanashi, Japan, set in a large natural-farming garden with a vaulted living room and projector. For long stays from 5 nights, pet-friendly, sleeps up to 6."
+  faq:
+    - { q: "What kind of place is Glocal Garden Kai?", a: "It is a 3LDK, mostly single-story house in Dangoarai, Kai City, Yamanashi Prefecture, Japan, surrounded by a large garden where fruit trees and vegetables are grown by natural farming. It is offered for long stays and as a resort rental, and is operated by Glocal Commune LLC." }
+    - { q: "What is the minimum stay?", a: "Stays are from 5 nights in principle. Discounts apply for stays of 7 nights or more and 28 nights or more. Please ask about shorter stays." }
+    - { q: "How many guests can stay?", a: "Up to 6 guests, in 3 bedrooms." }
+    - { q: "Are pets allowed?", a: "Yes, pets are welcome. Smoking is not allowed anywhere indoors." }
+    - { q: "What are the check-in and check-out times?", a: "Check-in is from 3:00 PM. Check-out is by 12:00 noon." }
+    - { q: "How do I get there?", a: "It is about 7 minutes from the Futaba Smart IC on the Chuo Expressway and about 5 minutes from JR Shiozaki Station. Parking is available." }
+    - { q: "Is it suitable for remote work?", a: "Yes. There is fast Wi-Fi and a separate room that can be used as an office. A projector (Netflix etc.) is also available, so it suits team retreats and training stays." }
+    - { q: "Can guests use the garden?", a: "Yes, guests are free to walk through the garden, and harvesting is possible in some seasons. It is a natural setting, so expect insects." }
+    - { q: "How do I book?", a: "You can book through the TRIPTO listing. For long stays and resort rental inquiries, please use the contact form on this site." }
 zh:
   title: Glocal Garden 甲斐
   summary: 座落於大型自然農法庭園中的挑高客廳平房別墅。5晚起。
@@ -198,4 +221,15 @@ zh:
     heading: 在庭園中，如生活般住一段時間。
     lead: 亦歡迎洽詢長期停留與度假租賃（5晚起）。歡迎隨時與我們聯繫。
     bookingLabel: 在 TRIPTO 預約
+  seoDescription: "Glocal Garden 甲斐位於日本山梨縣甲斐市，是3LDK的平房式別墅，座落於大型自然農法庭園中，設有挑高客廳與投影機。原則上5晚起，適合長住，可攜帶寵物，最多可住6人。"
+  faq:
+    - { q: "Glocal Garden 甲斐是什麼樣的住宿？", a: "位於日本山梨縣甲斐市團子新居的3LDK平房式別墅，四周是以自然農法栽種果樹與蔬菜的大型庭園。可作為長期住宿與度假租賃使用，由合同会社 Glocal Commune 經營。" }
+    - { q: "最少要住幾晚？", a: "原則上5晚起。住宿7晚以上及28晚以上另有長期優惠。短期住宿請洽詢。" }
+    - { q: "最多可以住幾個人？", a: "最多可住6人，共有3間臥室。" }
+    - { q: "可以帶寵物嗎？", a: "可以，歡迎攜帶寵物。室內全面禁菸。" }
+    - { q: "入住與退房時間是幾點？", a: "入住時間為15:00起，退房時間為12:00前。" }
+    - { q: "交通方式是？", a: "距中央自動車道雙葉 Smart IC 約7分鐘，距 JR 鹽崎站約5分鐘。備有停車場。" }
+    - { q: "適合工作度假嗎？", a: "適合。備有高速 Wi-Fi 與可作為工作室的獨立洋室，另有投影機（可觀看 Netflix 等），也適合研修或團體靜修。" }
+    - { q: "可以自由使用庭園嗎？", a: "可以自由在庭園散步，部分季節還能體驗採收。由於自然環境豐富，蟲類較多。" }
+    - { q: "如何預約？", a: "可透過 TRIPTO 頁面預約。長期住宿與度假租賃的洽詢，請使用本站的聯絡表單。" }
 ---

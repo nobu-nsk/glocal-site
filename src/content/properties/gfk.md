@@ -25,7 +25,7 @@ features:
   - { icon: '⛰', title: '富士山パノラマ', desc: '全室から富士山を一望。リビングの大きな窓とバルコニーが特等席です。' }
   - { icon: '♨', title: '室内サウナ', desc: '身体を芯から温める低温遠赤外線サウナ（65℃）を室内に完備。' }
   - { icon: '⌂', title: '一棟貸し・最大10名', desc: '建物・庭・ウッドデッキを完全貸切。寝室4室、ゆとりの空間。' }
-  - { icon: '◷', title: '河口湖駅から好アクセス', desc: '駅に近く、無料駐車スペース完備。セルフチェックインで気軽に。' }
+  - { icon: '◷', title: '河口湖駅から車で16分', desc: '河口湖駅から車・タクシーで16分。無料駐車スペース完備、セルフチェックインで気軽に。' }
 special:
   eyebrow: Private Sauna
   title: 静けさに身をゆだね、芯からととのう。
@@ -73,7 +73,8 @@ location:
 info:
   - { label: 'チェックイン', value: '15:00 〜 21:00（セルフチェックイン）' }
   - { label: 'チェックアウト', value: '11:00 まで' }
-  - { label: '定員', value: '最大10名（寝室4・ベッド7・布団2組）／最適人数は7名' }
+  - { label: 'アクセス', value: '河口湖駅から車・タクシーで16分／無料駐車スペースあり' }
+  - { label: '定員', value: '最大10名（寝室4・ベッド7・布団3組）／最適人数は7名' }
   - { label: 'ハウスルール', value: '静かな環境維持のためBBQ・パーティーはご遠慮ください。連泊を優先して承ります。' }
   - { label: '旅館業許可番号', value: '山梨県指令富東福第1027号' }
 booking:
@@ -81,6 +82,20 @@ booking:
   lead: 空室状況の確認・ご予約は各予約サイトより承っております。お気軽にお問い合わせください。
   airbnb: https://www.airbnb.jp/rooms/1676862590144846430
   contact: /#contact
+facts: { checkin: '15:00', checkout: '11:00', maxGuests: 10, bedrooms: 4, geo: { lat: 35.5275394, lng: 138.7359035 } }
+seoDescription: "グローカル富士河口湖は、山梨県富士河口湖町大石にある1日1組限定の一棟貸しヴィラ。全室から富士山を望み、室内サウナ・フルキッチン・無料駐車スペース付き。最大10名、寝室4室。"
+faq:
+  - { q: "グローカル富士河口湖はどんな宿ですか？", a: "山梨県南都留郡富士河口湖町大石にある、1日1組限定の一棟貸しプライベートヴィラです。建物・庭・ウッドデッキをすべて貸切でご利用いただけます。運営は合同会社グローカルコミューンです。" }
+  - { q: "何名まで宿泊できますか？", a: "最大10名さままでご宿泊いただけます。寝室は4室、寝具はベッド7台と布団3組です。ゆったり過ごせる最適人数は7名です。" }
+  - { q: "富士山は見えますか？", a: "全室から富士山を望めます。特に2階の40平米を超えるリビングとバルコニーからは、裾野まで広がる富士山を一望できます。見え方は天候によって変わります。" }
+  - { q: "サウナはありますか？", a: "室内に低温遠赤外線サウナ（65℃）があります。貸切のため、他のお客さまと共用することはありません。" }
+  - { q: "チェックイン・チェックアウトの時間は？", a: "チェックインは15:00〜21:00（セルフチェックイン）、チェックアウトは11:00までです。" }
+  - { q: "最寄り駅からのアクセスは？", a: "河口湖駅から車・タクシーで16分です。" }
+  - { q: "駐車場はありますか？", a: "無料の駐車スペースがあります。" }
+  - { q: "BBQやパーティーはできますか？", a: "静かな環境を維持するため、BBQ・パーティーはご遠慮いただいています。" }
+  - { q: "ペットと一緒に泊まれますか？", a: "ペット同伴は要相談です。ご予約前にお問い合わせください。" }
+  - { q: "キッチンやWi-Fi、洗濯機はありますか？", a: "調理器具の揃ったフルキッチン、無料Wi-Fi、洗濯機・乾燥機を備えており、連泊や自炊にも対応できます。" }
+  - { q: "予約はどこからできますか？", a: "Airbnbの掲載ページからご予約いただけます。ご不明な点は当サイトのお問い合わせフォームからご連絡ください。" }
 en:
   title: Glocal Fujikawaguchiko
   summary: A private one-group villa with sweeping views of Mt. Fuji.
@@ -100,7 +115,7 @@ en:
     - { title: Mt. Fuji panorama, desc: 'Views of Mt. Fuji from every room. The living-room window and balcony are the best seats.' }
     - { title: Indoor sauna, desc: 'A low-temperature far-infrared sauna (65C) that warms you to the core.' }
     - { title: 'Whole house, up to 10', desc: 'Private use of the house, garden and deck. Four bedrooms with room to spare.' }
-    - { title: Near Kawaguchiko Station, desc: 'Close to the station with free parking. Easy self check-in.' }
+    - { title: 16 min from Kawaguchiko Station, desc: '16 minutes by car or taxi from Kawaguchiko Station. Free parking and easy self check-in.' }
   special:
     eyebrow: Private Sauna
     title: Surrender to the silence, and reset from within.
@@ -142,13 +157,27 @@ en:
   info:
     - { label: Check-in, value: '3:00 to 9:00 PM (self check-in)' }
     - { label: Check-out, value: by 11:00 AM }
-    - { label: Capacity, value: 'Up to 10 (4 bedrooms, 9 beds, 2 futon sets)' }
+    - { label: Access, value: '16 minutes by car or taxi from Kawaguchiko Station; free parking' }
+    - { label: Capacity, value: 'Up to 10 (4 bedrooms, 7 beds, 3 futon sets)' }
     - { label: House rules, value: 'No BBQ or parties, to keep the area quiet. Multi-night stays are prioritized.' }
     - { label: Lodging license, value: Yamanashi Pref. No. To-fu 1027 }
   booking:
     heading: A holiday with Mt. Fuji, just for you.
     lead: Check availability and book through our listing sites. Feel free to get in touch.
     bookingLabel: Book on Airbnb
+  seoDescription: "Glocal Fujikawaguchiko is a private whole-house villa for one group per day in Oishi, Fujikawaguchiko, Yamanashi, Japan. Mt. Fuji views from every room, indoor sauna, full kitchen, free parking. Sleeps up to 10 in 4 bedrooms."
+  faq:
+    - { q: "What kind of place is Glocal Fujikawaguchiko?", a: "It is a private whole-house villa for one group per day in Oishi, Fujikawaguchiko Town, Yamanashi Prefecture, Japan. Guests have exclusive use of the house, garden and wood deck. It is operated by Glocal Commune LLC." }
+    - { q: "How many guests can stay?", a: "Up to 10 guests. There are 4 bedrooms, with 7 beds and 3 futon sets." }
+    - { q: "Can you see Mt. Fuji from the villa?", a: "Yes. Every room has a view of Mt. Fuji, and the 40-plus-square-meter living room and balcony on the second floor look out over the whole mountain. Visibility depends on the weather." }
+    - { q: "Is there a sauna?", a: "Yes. There is an indoor low-temperature far-infrared sauna (65°C). As the villa is private, it is not shared with other guests." }
+    - { q: "What are the check-in and check-out times?", a: "Check-in is from 3:00 PM to 9:00 PM (self check-in). Check-out is by 11:00 AM." }
+    - { q: "How do I get there from the nearest station?", a: "It is 16 minutes by car or taxi from Kawaguchiko Station." }
+    - { q: "Is there parking?", a: "Yes, free parking is available on site." }
+    - { q: "Are BBQs or parties allowed?", a: "No. To keep the neighborhood quiet, BBQs and parties are not allowed." }
+    - { q: "Are pets allowed?", a: "Pets are considered on request. Please ask before booking." }
+    - { q: "Is there a kitchen, Wi-Fi and laundry?", a: "Yes. The villa has a fully equipped kitchen, free Wi-Fi, and a washer and dryer, so it suits longer stays and self-catering." }
+    - { q: "How do I book?", a: "You can book through the Airbnb listing. For questions, please use the contact form on this site." }
 zh:
   title: Glocal 富士河口湖
   summary: 每個房間都能望見富士山，一日一組的整棟包租別墅。
@@ -168,7 +197,7 @@ zh:
     - { title: 富士山全景, desc: '每個房間都能望見富士山，客廳的大窗與陽台是最佳席位。' }
     - { title: 室內三溫暖, desc: '備有讓身體由內暖起的低溫遠紅外線三溫暖（65度）。' }
     - { title: 整棟包租・最多10人, desc: '獨享整棟房屋、庭園與木棧平台。四間臥室，空間寬敞。' }
-    - { title: 鄰近河口湖站, desc: '鄰近車站，附免費停車位，可自助辦理入住。' }
+    - { title: 距河口湖站車程16分鐘, desc: '從河口湖站開車或搭計程車16分鐘。附免費停車位，可自助辦理入住。' }
   special:
     eyebrow: Private Sauna
     title: 在寧靜中，由內而外煥然一新。
@@ -210,11 +239,25 @@ zh:
   info:
     - { label: 入住時間, value: '15:00〜21:00（自助入住）' }
     - { label: 退房時間, value: 11:00 前 }
-    - { label: 可住人數, value: '最多10人（4間臥室・9張床・2組被褥）' }
+    - { label: 交通, value: '從河口湖站開車或搭計程車16分鐘；附免費停車位' }
+    - { label: 可住人數, value: '最多10人（4間臥室・7張床・3組被褥）' }
     - { label: 住宿規則, value: '為維持寧靜環境，恕不提供BBQ與派對。優先接受連泊預約。' }
     - { label: 旅館業許可, value: 山梨縣指令富東福第1027號 }
   booking:
     heading: 與富士山共度的假期，獻給您。
     lead: 空房確認與預約請透過各預約網站。歡迎隨時與我們聯繫。
     bookingLabel: 在 Airbnb 預約
+  seoDescription: "Glocal 富士河口湖位於日本山梨縣富士河口湖町大石，是一日僅接待一組的整棟包租別墅。每個房間都能望見富士山，附室內三溫暖、全功能廚房與免費停車位。最多可住10人，共4間臥室。"
+  faq:
+    - { q: "Glocal 富士河口湖是什麼樣的住宿？", a: "位於日本山梨縣南都留郡富士河口湖町大石，是一日僅接待一組客人的整棟包租私人別墅。房屋、庭園與木棧平台皆可獨享。由合同会社 Glocal Commune 經營。" }
+    - { q: "最多可以住幾個人？", a: "最多可住10人。共有4間臥室，寢具為7張床與3組被褥。" }
+    - { q: "看得到富士山嗎？", a: "可以。每個房間都能望見富士山，尤其二樓超過40平方公尺的客廳與陽台可將富士山盡收眼底。能見度會隨天氣而變化。" }
+    - { q: "有三溫暖嗎？", a: "有。室內設有低溫遠紅外線三溫暖（65度）。由於是整棟包租，不會與其他旅客共用。" }
+    - { q: "入住與退房時間是幾點？", a: "入住時間為15:00〜21:00（自助入住），退房時間為11:00前。" }
+    - { q: "從最近的車站怎麼去？", a: "從河口湖站開車或搭計程車16分鐘。" }
+    - { q: "有停車位嗎？", a: "有免費停車位。" }
+    - { q: "可以BBQ或開派對嗎？", a: "為維持寧靜的環境，恕不開放BBQ與派對。" }
+    - { q: "可以帶寵物嗎？", a: "攜帶寵物須事先洽詢，請於預約前與我們聯繫。" }
+    - { q: "有廚房、Wi-Fi 和洗衣機嗎？", a: "備有配備齊全的全功能廚房、免費 Wi-Fi 以及洗衣機與烘乾機，適合連泊與自炊。" }
+    - { q: "如何預約？", a: "可透過 Airbnb 頁面預約。如有疑問，請使用本站的聯絡表單。" }
 ---

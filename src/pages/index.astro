@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { orgJsonLd, websiteJsonLd } from '../lib/seo';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PropertyCard from '../components/PropertyCard.astro';
 import SaigaiBand from '../components/SaigaiBand.astro';
@@ -31,7 +32,7 @@ const businesses = [
   { no: '04', title: '産業衛生事業', desc: '働く人の健康づくりを支援。専門的な知見から、健やかに働ける環境づくりに貢献します。' },
 ];
 ---
-<BaseLayout title="合同会社グローカルコミューン ｜ 世界のこと、地域のこと、一緒に取り組もう。">
+<BaseLayout langs={['ja','en','zh']} jsonLd={[orgJsonLd(), websiteJsonLd('ja')]} title="合同会社グローカルコミューン ｜ 世界のこと、地域のこと、一緒に取り組もう。">
   <section class="hero">
     <div class="hero-bg" style="background-image:url('/images/gfk/hero.jpg')"></div>
     <div class="hero-inner">

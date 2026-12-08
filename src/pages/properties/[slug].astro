@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PropertyLP from '../../components/PropertyLP.astro';
+import { lodgingJsonLd, faqJsonLd, breadcrumbJsonLd, langPrefix } from '../../lib/seo';
 import InstagramFeed from '../../components/InstagramFeed.astro';
 
 export async function getStaticPaths() {
@@ -40,6 +41,8 @@ const t = {
   operatorValue: '合同会社グローカルコミューン',
   contactLabel: 'お問い合わせ',
   contactHref: '/contact/',
+  faqHeading: 'よくあるご質問',
+  faq: d.faq || [],
   bookingNote: '',
   booking: {
     heading: d.booking.heading || 'ご予約・お問い合わせ',
@@ -47,8 +50,20 @@ const t = {
     bookingLabel: d.booking.bookingLabel || 'Airbnbで予約する',
   },
 };
+// --- SEO / AI向け: 説明文・hreflang・構造化データ ---
+const description = d.seoDescription || d.summary;
+const langs = ['ja', ...(d.en ? ['en'] : []), ...(d.zh ? ['zh'] : [])];
+const jsonLd = [
+  isStay && lodgingJsonLd(d, { title: d.title, description, amenities: d.amenities.map((a) => a.label) }, 'ja', p.id),
+  faqJsonLd(t.faq),
+  breadcrumbJsonLd([
+    { name: 'ホーム', path: langPrefix('ja') + '/' },
+    ...(isStay ? [{ name: '宿泊', path: '/stay/' }] : []),
+    { name: d.title, path: `${langPrefix('ja')}/properties/${p.id}/` },
+  ]),
+];
 ---
-<BaseLayout title={`${d.title} ｜ 合同会社グローカルコミューン`} description={d.summary}>
+<BaseLayout title={`${d.title} ｜ 合同会社グローカルコミューン`} description={description} langs={langs} image={d.hero.image} jsonLd={jsonLd}>
   <PropertyLP data={d} t={t} />
   {d.instagramWidgetId && <InstagramFeed lang="ja" widgetId={d.instagramWidgetId} />}
 </BaseLayout>

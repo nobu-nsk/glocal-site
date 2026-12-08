@@ -17,7 +17,7 @@ const items = all
     href: n.data.zh.body ? `/zh/news/${n.id}/` : n.data.link || null,
   }));
 ---
-<BaseLayout lang="zh" title={`${ui.title}｜Glocal Commune`} description={ui.lead}>
+<BaseLayout langs={['ja','en','zh']} lang="zh" title={`${ui.title}｜Glocal Commune`} description={ui.lead}>
   <section class="listing-hero">
     <div class="wrap">
       <div class="eyebrow">{ui.eyebrow}</div>

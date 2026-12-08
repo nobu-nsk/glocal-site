@@ -16,8 +16,9 @@ const z = d.zh;
 const ui = NEWS_UI.zh;
 const dt = d.date;
 const dateStr = `${dt.getFullYear()}.${String(dt.getMonth() + 1).padStart(2, '0')}.${String(dt.getDate()).padStart(2, '0')}`;
+const langs = [...(d.body?.length ? ['ja'] : []), ...(d.en?.body?.length ? ['en'] : []), ...(d.zh?.body?.length ? ['zh'] : [])];
 ---
-<BaseLayout lang="zh" title={`${z.title}｜Glocal Commune`} description={z.summary || z.title}>
+<BaseLayout langs={langs} ogType="article" image={d.images?.[0] || d.image || '/images/gfk/hero.jpg'} lang="zh" title={`${z.title}｜Glocal Commune`} description={z.summary || z.title}>
   <article class="post">
     <div class="wrap narrow">
       <div class="post-head reveal">
