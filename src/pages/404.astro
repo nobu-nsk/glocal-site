@@ -1,0 +1,29 @@
+---
+// 存在しないURL用のページ。これが無いと Cloudflare Pages は未知のURLすべてにトップページを
+// 200 で返してしまい（SPA扱い）、旧サイトのURLが「トップの重複ページ」として Google に扱われる。
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="ページが見つかりません ｜ 合同会社グローカルコミューン" description="お探しのページは見つかりませんでした。" noindex>
+  <section class="nf">
+    <div class="wrap">
+      <div class="eyebrow">404 Not Found</div>
+      <h1>ページが見つかりません</h1>
+      <p>お探しのページは移動または削除された可能性があります。<br />The page you are looking for could not be found.</p>
+      <ul>
+        <li><a href="/">トップページ</a></li>
+        <li><a href="/stay/">宿泊施設</a></li>
+        <li><a href="/resort-rental/">リゾート賃貸</a></li>
+        <li><a href="/residence/">居住用賃貸</a></li>
+        <li><a href="/contact/">お問い合わせ</a></li>
+        <li><a href="/en/">English</a> ／ <a href="/zh/">繁體中文</a></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .nf{padding:180px 0 120px;text-align:center}
+  .nf h1{font-size:clamp(24px,3vw,36px);margin:14px 0 22px}
+  .nf p{font-size:15px;line-height:2;margin-bottom:34px}
+  .nf ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:center;font-size:14px}
+  .nf a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+</style>

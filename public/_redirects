@@ -1,0 +1,13 @@
+# 旧WordPressサイトのURL → 新サイトの対応ページ（恒久転送）。対応先が無い旧URLは 404 を返す。
+/glocal-kasugai /properties/kasugai-onsen/ 301
+/glocal-kasugai/ /properties/kasugai-onsen/ 301
+/glocal-haguro /properties/terrace-kofu/ 301
+/glocal-haguro/ /properties/terrace-kofu/ 301
+/会社概要 /#company 301
+/会社概要/ /#company 301
+/%E4%BC%9A%E7%A4%BE%E6%A6%82%E8%A6%81 /#company 301
+/%E4%BC%9A%E7%A4%BE%E6%A6%82%E8%A6%81/ /#company 301
+/nica /#business 301
+/nica/ /#business 301
+/ukraine /#business 301
+/ukraine/ /#business 301

@@ -10,7 +10,7 @@ const DEFAULT_DESC: Record<string, string> = {
   zh: 'Glocal Commune 位於日本山梨縣甲府市，在富士河口湖、春日居溫泉與甲斐經營整棟包租住宿，並從事租賃住宅、多元文化共生與職業衛生事業。',
 };
 // langs: このページが存在する言語（hreflang 用）。jsonLd: 構造化データ（オブジェクトの配列）。image: SNS・AI向けの代表画像。
-const { title, lang = 'ja', langs = [lang], jsonLd = [], image = '/images/gfk/hero.jpg', ogType = 'website' } = Astro.props;
+const { title, lang = 'ja', langs = [lang], jsonLd = [], image = '/images/gfk/hero.jpg', ogType = 'website', noindex = false } = Astro.props;
 const description = Astro.props.description || DEFAULT_DESC[lang] || DEFAULT_DESC.ja;
 const htmlLang = lang === 'zh' ? 'zh-Hant' : lang;
 // 言語プレフィックスを除いた共通パス（/en/stay/ → /stay/）
@@ -29,7 +29,7 @@ const ldList = (jsonLd as any[]).filter(Boolean);
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     {alternates.length > 1 && alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     {alternates.length > 1 && <link rel="alternate" hreflang="x-default" href={xDefault} />}
     <meta property="og:type" content={ogType} />
