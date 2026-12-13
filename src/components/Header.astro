@@ -8,6 +8,7 @@ const NAV: Record<string, { href: string; label: string }[]> = {
     { href: '/stay/', label: '宿泊' },
     { href: '/resort-rental/', label: 'リゾート賃貸' },
     { href: '/residence/', label: '居住用賃貸' },
+    { href: '/solutions/ohs/stresscheck/', label: 'ストレスチェック' },
     { href: '/news/', label: 'お知らせ' },
   ],
   en: [
@@ -67,6 +68,8 @@ const homeHref = lang === 'ja' ? '/' : `${base}/`;
   header.scrolled nav a.cta{border-color:var(--sand);color:var(--sand-d)}
   nav a:not(.cta):not(.active):hover{color:var(--sand)}
   .menu-btn{display:none}
+  .logo,nav a{white-space:nowrap}
+  @media(max-width:1180px){nav{gap:14px} nav a{font-size:12px;letter-spacing:.04em} .langs{display:none}}
   @media(max-width:860px){
     nav{display:none}
     .menu-btn{display:block;color:#fff;font-size:26px;background:none;border:0;cursor:pointer}

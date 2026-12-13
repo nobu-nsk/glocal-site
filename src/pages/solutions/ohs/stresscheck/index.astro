@@ -1,0 +1,541 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { SITE } from '../../../../lib/seo';
+
+// ストレスチェック受託LP（グローカルソリューションズ／労働衛生業務）
+// 本文の正本は Claude Docs「ストレスチェック受託LP 本文原稿」。文言を変えるときは両方をそろえる。
+const ACCESS_KEY = import.meta.env.PUBLIC_WEB3FORMS_KEY || 'd073dc0a-76c7-43a8-ba33-607031d04a90';
+const MAIL = 'sangyoi@glocal-commune.com';
+
+const pains = [
+  '今年度内にストレスチェックを実施したいが、今から契約して間に合うのか？',
+  '今のストレスチェック業者のサービスが良いのか、値段が適切なのかわからない',
+  '集団分析の報告書がもらえない。もらっても内容がわかりにくく、説明もなく、活用できない',
+  'もう少し顔の見えるかたちで、業者や産業医におまかせしたい',
+  '高ストレス者がいるという結果をもらっても、どうすればよいかわからない。紹介される産業医面談のサービスが高額',
+  'プライバシー保護の決まりが厳しく、実施・面談希望の聴取・産業医との日程調整など、事務作業が膨大',
+  'ストレスチェックの意義や集団分析の結果について、役員・経営陣に聞かれても答えられない',
+];
+
+const solutions = [
+  ['今年度中に間に合うか', '最短2週間で実施。結果のご説明まで最短4週間'],
+  ['産業医の顔が見えない', '準備・面接指導・報告書・結果説明まで、産業医が担当'],
+  ['事務作業が膨大', '受検案内・結果表示・面談希望の受付はシステムで完結。担当者さまは個人の結果を扱いません'],
+  ['高ストレス者への対応・面談費用', '面接指導は1件25,000円（税別）。対面またはオンライン'],
+  ['報告書を活用できない', '産業医が総評を執筆し、経営陣・衛生委員会でご説明（スタンダードプラン）'],
+  ['業者や価格が適切かわからない', '料金を公開。現在の見積書・報告書の無料診断も'],
+];
+
+// mine: 担当者さまにお願いする3つ
+const roles = [
+  { task: '対象者名簿', you: 'ご提供', us: '取り込み・確認', mine: true },
+  { task: '社内への周知', you: '配信・掲示', us: '文案をご用意', mine: true },
+  { task: '受検案内・結果表示・面談希望の受付', you: '—', us: 'システムで自動' },
+  { task: '面接指導・意見書', you: '面談場所の確保、意見書の受領', us: '実施、意見書の作成' },
+  { task: '集団分析・結果説明', you: 'ご出席', us: '報告書の執筆、ご説明' },
+  { task: '労基署への報告', you: 'ご提出', us: '報告書の作成支援', mine: true },
+  { task: '結果の記録（5年保存）', you: '—', us: '弊社で保存' },
+];
+
+const steps = [
+  { t: '無料相談・お見積り', d: 'お電話またはオンラインで' },
+  { t: 'ご契約・実施計画', d: '実施時期と集計の区分（部署など）を決めます' },
+  { t: '名簿のご提供・社内周知', d: '周知の文案は弊社でご用意します', mine: true },
+  { t: '受検（約2週間）', d: '結果は受検後すぐに表示。高ストレスの方は、そのままオンラインで面談を申し出られます（後日の申出も可）' },
+  { t: '面接指導・報告書の納品', d: '報告書は受検終了（または面談終了）から約2週間' },
+  { t: '結果のご説明・労基署への報告', d: 'ご説明は経営陣・衛生委員会で。報告書の作成を支援します（提出は事業者さま）', mine: true },
+];
+
+const plans = [
+  { size: '50人以下', price: '40,000', name: 'ライト', report: '—', explain: '—' },
+  { size: '51〜99人', price: '60,000', name: 'スタンダード', report: '報告書＋総評', explain: '○' },
+  { size: '100〜149人', price: '90,000', name: 'スタンダード', report: '報告書＋総評', explain: '○' },
+  { size: '150〜199人', price: '120,000', name: 'スタンダード', report: '報告書＋総評', explain: '○' },
+];
+
+const faqs = [
+  ['すでに選任している産業医がいても依頼できますか？', 'はい。選任産業医の先生と連携して実施することもできます。'],
+  ['産業医を選任していなくても依頼できますか？', 'はい。弊社の産業医が実施者となり、労基署への報告書にも実施者として記名いただけます。'],
+  ['50人以下の事業場でも依頼できますか？', 'はい。ライトプラン（年額40,000円）をご利用ください。2028年4月から、50人未満の事業場もストレスチェックが義務になります。'],
+  ['これまで別の業者に委託していた場合、過去の結果とも比較できますか？', '電子データでいただける範囲で過去の集計結果を取り込み、比較分析します。個人ごとの結果票は、弊社に閲覧権限がないためお預かりしません。'],
+  ['従業員個人の結果は会社に届きますか？', '個人の結果はご本人の画面にだけ表示されます。会社には集団分析の結果と、面接指導後の意見書をお渡しします。'],
+  ['面接指導だけを依頼できますか？', 'はい、スポットでお受けします。繁忙期は日程調整にお時間をいただくことがあります。'],
+  ['山梨県外の事業場でも依頼できますか？', 'はい。受検・報告・面接指導はオンラインで全国に対応します。'],
+];
+
+const url = SITE + '/solutions/ohs/stresscheck/';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'ストレスチェック実施受託（グローカルソリューションズ）',
+    serviceType: 'ストレスチェック実施・集団分析・高ストレス者面接指導',
+    url,
+    areaServed: 'JP',
+    provider: {
+      '@type': 'Organization',
+      name: '合同会社グローカルコミューン',
+      email: MAIL,
+      address: { '@type': 'PostalAddress', postalCode: '400-0073', addressRegion: '山梨県', addressLocality: '甲府市', streetAddress: '湯村1丁目1-16', addressCountry: 'JP' },
+    },
+    offers: plans.map((p) => ({ '@type': 'Offer', name: `${p.name}（${p.size}）`, price: p.price.replace(',', ''), priceCurrency: 'JPY', description: '年額・税別' })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+];
+---
+<BaseLayout
+  title="ストレスチェック実施受託｜産業医が一気通貫で担当 ｜ グローカルソリューションズ"
+  description="ストレスチェックを最短2週間で実施。準備・受検・高ストレス者の面接指導・集団分析報告書・経営陣への説明まで、産業医が一気通貫でお引き受けします。料金公開（50人以下 年額40,000円〜）。山梨県内は対面、全国オンライン対応。"
+  image="/images/ohs/report-sample.png"
+  jsonLd={jsonLd}
+>
+  <!-- 1. ファーストビュー -->
+  <section class="sc-hero">
+    <div class="wrap">
+      <div class="eyebrow">Glocal Solutions ｜ 労働衛生</div>
+      <p class="sc-label">企業・事業場のご担当者さまへ</p>
+      <h1>ストレスチェック、<br class="sp" /><em>最短2週間で実施。</em><br />実施から報告・説明まで、<br />産業医が一気通貫で<br class="sp" />お引き受けします。</h1>
+      <p class="sc-sub">準備、受検、従業員の方とのやり取り、高ストレス者の面接指導、集団分析報告書、経営陣への説明まで。産業医が総括責任者として担当します。</p>
+      <ul class="sc-badges">
+        <li>産業医の選任・未選任を問わず対応</li>
+        <li>面接指導は対面・オンライン</li>
+        <li>2028年4月の50人未満事業場義務化にも対応</li>
+      </ul>
+      <div class="sc-btns">
+        <a class="btn" href="#contact">無料相談・お見積り</a>
+        <a class="btn ghost" href="#price">料金を見る</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. お悩み -->
+  <section class="sc-pain">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Issues</div>
+        <h2>ストレスチェックのご担当者さま、<br />こんなお悩みありませんか？</h2>
+      </div>
+      <ul class="sc-check reveal">
+        {pains.map((p) => <li>{p}</li>)}
+      </ul>
+      <p class="sc-pain-close reveal">ひとつでも当てはまれば、産業医による一括受託をご検討ください。</p>
+    </div>
+  </section>
+
+  <!-- 3. 解決 -->
+  <section class="sc-sol">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Solutions</div>
+        <h2>グローカルソリューションズなら、<br />こう解決します</h2>
+        <p class="sc-lead">準備から結果のご説明まで、同じ産業医が担当します。</p>
+      </div>
+      <div class="sc-sol-grid">
+        {solutions.map(([q, a]) => (
+          <div class="sc-sol-card reveal">
+            <p class="q">{q}</p>
+            <p class="a">{a}</p>
+          </div>
+        ))}
+      </div>
+      <div class="sc-owner reveal">
+        <span class="k">総括責任者</span>
+        <span class="v">錦織信幸<small>医師・医学博士／日本医師会認定産業医　グローカルソリューションズ代表</small></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 担当者さまのお仕事 -->
+  <section class="sc-roles">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Your part</div>
+        <h2>担当者さまにお願いするのは、<br class="sp" /><em>3つだけ</em>です</h2>
+        <p class="sc-lead">受検案内から結果の表示、面談希望の受付までは、システムで完結します。面談の日程調整は、産業医が直接行うことも、これまでどおり担当者さま経由にすることもできます。</p>
+      </div>
+      <div class="sc-table-wrap reveal">
+        <table class="sc-table sc-role-table">
+          <thead><tr><th>業務</th><th>担当者さま</th><th>弊社（産業医）</th></tr></thead>
+          <tbody>
+            {roles.map((r) => (
+              <tr class={r.mine ? 'mine' : ''}>
+                <th>{r.task}</th>
+                <td>{r.mine ? <strong>{r.you}</strong> : r.you}</td>
+                <td>{r.us}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="sc-note reveal">結果説明はスタンダードプランに含まれます。</p>
+    </div>
+  </section>
+
+  <!-- 5. 流れ -->
+  <section class="sc-flow">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Flow</div>
+        <h2>お申込みから結果のご説明まで<br />標準で2か月、最短で4週間です。</h2>
+      </div>
+      <ol class="sc-steps reveal">
+        {steps.map((s, i) => (
+          <li class={s.mine ? 'mine' : ''}>
+            <span class="no">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+            {s.mine && <span class="tag">担当者さまの作業</span>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6. 報告書 -->
+  <section class="sc-report">
+    <div class="wrap sc-split">
+      <div class="reveal">
+        <div class="eyebrow">Report</div>
+        <h2>「やっただけ」で終わらせない、<br />産業医が書く報告書</h2>
+        <p>数字を並べるだけでなく、「何が起きていて、何から手をつけるか」を産業医が総評にまとめます。経営陣にそのままお渡しいただけます。</p>
+        <ul class="sc-dots">
+          <li>受検率・高ストレス者の割合</li>
+          <li>部署・職種・年代ごとの傾向（前年度との比較つき）</li>
+          <li>総評：優先すべき課題と改善の方向性</li>
+        </ul>
+      </div>
+      <figure class="reveal">
+        <img src="/images/ohs/report-sample.png" alt="集団分析報告書のサンプル（事業場名・部署名・人数・日付はぼかしています）" loading="lazy" width="1600" height="552" />
+        <figcaption>報告書サンプル（事業場名・部署名・人数・日付はぼかしています）。全体版は資料請求でお送りします。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 7. 面接指導 -->
+  <section class="sc-interview">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Interview</div>
+        <h2>高ストレス者への対応も、<br class="sp" />同じ産業医が行います</h2>
+        <p class="sc-lead">ストレスチェックを実施した産業医が、そのまま面接指導を行います。</p>
+      </div>
+      <dl class="sc-facts reveal">
+        <div><dt>方法</dt><dd>対面（別途交通費をいただく場合がございます）またはオンライン。日程は産業医と直接調整も可</dd></div>
+        <div><dt>時期</dt><dd>申出からおおむね1か月以内</dd></div>
+        <div><dt>意見書</dt><dd>就業上の配慮に関する意見を書面でお渡しします</dd></div>
+        <div><dt>料金</dt><dd><strong>1件25,000円</strong>（税別・意見書を含む）。実施した件数分のみご請求します</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 8. システム -->
+  <section class="sc-system">
+    <div class="wrap sc-split rev">
+      <figure class="reveal">
+        <img src="/images/ohs/result-screen.jpg" alt="受検後に表示される個人結果画面（テストデータ）" loading="lazy" width="1200" height="1072" />
+        <figcaption>受検後すぐに表示される結果画面（テストデータ）</figcaption>
+      </figure>
+      <div class="reveal">
+        <div class="eyebrow">System</div>
+        <h2>自社開発の受検システムで、<br />受検も管理もシンプルに</h2>
+        <ul class="sc-dots">
+          <li>一人ひとりに受検リンクをメールでお送りします（メールのない方も、スマホや共用パソコンで受検できます）</li>
+          <li>受検後すぐに結果を表示。メールから再閲覧もできます</li>
+          <li>結果は法令に基づき5年間保存。継続してご契約いただくと、前年度との比較分析ができます</li>
+          <li>オプション：データをインターネットから切り離した環境で保管することもできます（10,000円）</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. 料金 -->
+  <section class="sc-price" id="price">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Price</div>
+        <h2>料金はすべて公開しています</h2>
+        <p class="sc-lead">受検対象者数でお選びください。200人以上・複数事業場は個別にお見積りします。</p>
+      </div>
+      <div class="sc-plans reveal">
+        {plans.map((p) => (
+          <div class={`sc-plan ${p.name === 'ライト' ? 'lite' : ''}`}>
+            <p class="pname">{p.name}</p>
+            <p class="psize">受検対象者 {p.size}</p>
+            <p class="pprice"><span>{p.price}</span>円<small>／年（税別）</small></p>
+            <ul>
+              <li class="ok">実施者・受検システム・労基署報告の支援</li>
+              <li class={p.report === '—' ? 'no' : 'ok'}>集団分析{p.report === '—' ? '' : `（${p.report}）`}</li>
+              <li class={p.explain === '—' ? 'no' : 'ok'}>結果説明（オンライン／山梨県内は対面可）</li>
+              <li class="opt">面接指導 1件25,000円</li>
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div class="sc-opts reveal">
+        <h3>オプション</h3>
+        <ul>
+          <li>オフライン保管：10,000円</li>
+          <li>産業医未選任の事業場には、健康診断の就業判定（安衛法第66条の4）や過重労働の面接指導も別途お見積りでお受けします</li>
+        </ul>
+        <p class="sc-note">表示料金は税別です。山梨県外での対面対応は、交通費・出張費を別途いただきます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FAQ -->
+  <section class="sc-faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">FAQ</div>
+        <h2>よくあるご質問</h2>
+      </div>
+      <div class="sc-faq-list reveal">
+        {faqs.map(([q, a]) => (
+          <details>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. お問い合わせ -->
+  <section class="sc-contact" id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Contact</div>
+        <h2>まずは無料相談から</h2>
+        <p class="sc-lead">オンラインの無料相談で、貴社の状況にあわせた導入手順をご相談させていただきます。</p>
+      </div>
+      <form id="scForm" class="sc-form reveal">
+        <input type="hidden" name="access_key" value={ACCESS_KEY} />
+        <input type="hidden" name="subject" value="【ストレスチェックLP】お問い合わせ" />
+        <input type="hidden" name="from_name" value="グローカルソリューションズ ストレスチェックLP" />
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" />
+        <label class="full"><span class="lb">ご用件<span class="req">必須</span></span>
+          <select name="ご用件" required>
+            <option>無料相談</option><option>お見積り</option><option>資料請求</option><option>現行サービスの無料診断</option><option>その他</option>
+          </select>
+        </label>
+        <label><span class="lb">会社名<span class="req">必須</span></span><input name="会社名" required autocomplete="organization" /></label>
+        <label><span class="lb">ご担当者名<span class="req">必須</span></span><input name="name" required autocomplete="name" /></label>
+        <label><span class="lb">メールアドレス<span class="req">必須</span></span><input type="email" name="email" required autocomplete="email" /></label>
+        <label><span class="lb">電話番号</span><input type="tel" name="電話番号" autocomplete="tel" /></label>
+        <label><span class="lb">受検対象者数</span><select name="受検対象者数"><option value="">選択してください</option><option>50人以下</option><option>51〜99人</option><option>100〜149人</option><option>150〜199人</option><option>200人以上</option></select>
+        </label>
+        <label><span class="lb">産業医の選任</span><select name="産業医の選任"><option value="">選択してください</option><option>あり</option><option>なし</option></select>
+        </label>
+        <label class="full"><span class="lb">実施希望時期</span><input name="実施希望時期" placeholder="例：2027年1月ごろ" /></label>
+        <label class="full"><span class="lb">ご質問・ご要望</span><textarea name="ご質問・ご要望" rows="5"></textarea></label>
+        <div class="full sc-submit">
+          <p class="sc-privacy">送信いただいた情報は、お問い合わせへの回答にのみ使用します（<a href="/privacy/">プライバシーポリシー</a>）。</p>
+          <button type="submit" class="btn">送信する</button>
+          <p class="sc-msg" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 12. 運営者情報 -->
+  <section class="sc-org">
+    <div class="wrap">
+      <h2 class="reveal">運営者情報</h2>
+      <dl class="sc-org-list reveal">
+        <div><dt>サービス名</dt><dd>グローカルソリューションズ</dd></div>
+        <div><dt>運営会社</dt><dd>合同会社グローカルコミューン</dd></div>
+        <div><dt>代表社員</dt><dd>錦織信幸</dd></div>
+        <div><dt>総括責任者</dt><dd>錦織信幸（医師・医学博士／日本医師会認定産業医）</dd></div>
+        <div><dt>所在地</dt><dd>〒400-0073　山梨県甲府市湯村1丁目1-16</dd></div>
+        <div><dt>お問い合わせ</dt><dd><a href={`mailto:${MAIL}`}>{MAIL}</a></dd></div>
+        <div><dt>個人情報の取扱い</dt><dd><a href="/privacy/">プライバシーポリシー</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('scForm') as HTMLFormElement | null;
+    if (form) {
+      const msg = form.querySelector('.sc-msg') as HTMLElement;
+      const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        btn.disabled = true;
+        msg.textContent = '送信中…';
+        try {
+          const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form) });
+          const json = await res.json();
+          if (!json.success) throw new Error(json.message);
+          form.reset();
+          msg.textContent = 'お問い合わせありがとうございます。2営業日以内に、sangyoi@glocal-commune.com よりご連絡いたします。';
+          if ((window as any).gtag) (window as any).gtag('event', 'generate_lead', { form: 'stresscheck' });
+        } catch {
+          msg.textContent = '送信に失敗しました。お手数ですが sangyoi@glocal-commune.com へ直接ご連絡ください。';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    }
+  </script>
+</BaseLayout>
+
+<style>
+  .sp{display:none}
+  .sec-head h2{text-wrap:balance}
+  .sc-form .lb{display:flex;align-items:center}
+  em{font-style:normal;color:var(--sand)}
+  .sc-lead{max-width:720px;margin:14px auto 0;font-size:15px;color:var(--ink2)}
+  .sc-note{font-size:13px;color:var(--ink2);margin-top:14px}
+
+  /* 1 hero */
+  .sc-hero{background:linear-gradient(160deg,#1d2a30 0%,#243840 60%,#2c4650 100%);color:#fff;padding:168px 0 96px}
+  .sc-hero .eyebrow{color:#e6c79a}
+  .sc-label{display:inline-block;font-size:13px;letter-spacing:.12em;border:1px solid rgba(255,255,255,.45);padding:4px 14px;border-radius:2px;margin-bottom:22px}
+  .sc-hero h1{color:#fff;font-size:clamp(24px,3.3vw,40px);line-height:1.6;margin-bottom:22px}
+  .sc-hero h1 em{color:#e6c79a}
+  .sc-sub{max-width:720px;font-size:15.5px;opacity:.9}
+  .sc-badges{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 36px}
+  .sc-badges li{font-size:13px;background:rgba(255,255,255,.1);border:1px solid rgba(230,199,154,.5);padding:7px 14px;border-radius:2px}
+  .sc-btns{display:flex;flex-wrap:wrap;gap:14px}
+
+  /* 2 pains */
+  .sc-pain{background:var(--paper2)}
+  .sc-check{list-style:none;max-width:820px;margin:0 auto;display:grid;gap:12px}
+  .sc-check li{background:var(--white);border:1px solid var(--line);padding:16px 20px 16px 52px;position:relative;font-size:15px;border-radius:2px}
+  .sc-check li::before{content:'';position:absolute;left:20px;top:21px;width:16px;height:16px;border:1.5px solid var(--sand);border-radius:2px}
+  .sc-check li::after{content:'';position:absolute;left:25px;top:22px;width:6px;height:11px;border:solid var(--sand-d);border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .sc-pain-close{text-align:center;margin-top:34px;font-family:var(--serif);font-size:18px;color:var(--ink)}
+
+  /* 3 solutions */
+  .sc-sol-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .sc-sol-card{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--sand);padding:24px 22px;border-radius:2px}
+  .sc-sol-card .q{font-size:13px;color:var(--sand-d);letter-spacing:.06em;margin-bottom:8px;font-weight:500}
+  .sc-sol-card .a{font-size:15px;color:var(--ink);line-height:1.8}
+  .sc-owner{margin:40px auto 0;max-width:820px;display:flex;gap:18px;align-items:center;justify-content:center;background:var(--ink);color:#fff;padding:20px 26px;border-radius:2px;flex-wrap:wrap}
+  .sc-owner .k{font-size:12px;letter-spacing:.2em;color:#e6c79a}
+  .sc-owner .v{font-family:var(--serif);font-size:20px;letter-spacing:.08em}
+  .sc-owner small{display:block;font-family:var(--sans);font-size:12.5px;letter-spacing:.04em;opacity:.85}
+
+  /* tables */
+  .sc-table-wrap{overflow-x:auto;max-width:900px;margin:0 auto}
+  .sc-table{width:100%;border-collapse:collapse;background:var(--white);font-size:14.5px}
+  .sc-table th,.sc-table td{border:1px solid var(--line);padding:13px 16px;text-align:left;vertical-align:top}
+  .sc-table thead th{background:var(--ink);color:#fff;font-weight:500;font-size:13.5px;letter-spacing:.06em}
+  .sc-table tbody th{font-weight:400;color:var(--ink)}
+  .sc-role-table tr.mine td:nth-child(2){background:#f6e7cf;color:var(--ink)}
+  .sc-role-table tr.mine strong{font-weight:600}
+  .sc-roles .sc-note{text-align:center}
+
+  /* 5 flow */
+  .sc-flow{background:var(--paper2)}
+  .sc-steps{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;counter-reset:s}
+  .sc-steps li{background:var(--white);border:1px solid var(--line);padding:20px 16px 22px;position:relative;border-radius:2px}
+  .sc-steps li:not(:last-child)::after{content:'';position:absolute;right:-10px;top:34px;border:7px solid transparent;border-left-color:var(--sand);z-index:1}
+  .sc-steps li.mine{border-color:var(--sand);background:#fbf3e6}
+  .sc-steps .no{font-family:var(--serif);color:var(--sand);font-size:14px;letter-spacing:.1em}
+  .sc-steps h3{font-size:15.5px;margin:6px 0 8px}
+  .sc-steps p{font-size:13px;line-height:1.75}
+  .sc-steps .tag{display:inline-block;margin-top:10px;font-size:11px;background:var(--sand);color:#fff;padding:2px 8px;border-radius:2px}
+
+  /* split */
+  .sc-split{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+  .sc-split.rev{grid-template-columns:1.05fr 1fr}
+  .sc-split h2{font-size:clamp(21px,2.4vw,29px);margin-bottom:18px;text-wrap:balance}
+  .sc-split p{font-size:15px}
+  .sc-split figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:2px;background:#fff;box-shadow:0 18px 40px -24px rgba(29,42,48,.35)}
+  .sc-split figcaption{font-size:12.5px;color:var(--ink2);margin-top:10px}
+  .sc-dots{list-style:none;margin-top:18px;display:grid;gap:10px}
+  .sc-dots li{padding-left:20px;position:relative;font-size:14.5px}
+  .sc-dots li::before{content:'';position:absolute;left:0;top:.8em;width:8px;height:8px;background:var(--sand);border-radius:50%}
+  .sc-system{background:var(--paper2)}
+
+  /* 7 interview */
+  .sc-facts{max-width:820px;margin:0 auto;background:var(--white);border:1px solid var(--line);border-radius:2px}
+  .sc-facts div{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--line)}
+  .sc-facts div:last-child{border-bottom:0}
+  .sc-facts dt{padding:16px 20px;font-weight:500;color:var(--sand-d);background:#fbf7f0}
+  .sc-facts dd{padding:16px 20px;font-size:14.5px}
+  .sc-facts strong{color:var(--ink);font-weight:600}
+
+  /* 9 price */
+  .sc-plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .sc-plan{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--ink);padding:26px 20px;border-radius:2px}
+  .sc-plan.lite{border-top-color:var(--sand)}
+  .sc-plan .pname{font-family:var(--serif);font-size:18px;color:var(--ink);font-weight:600}
+  .sc-plan .psize{font-size:13px;color:var(--ink2);margin-bottom:12px}
+  .sc-plan .pprice{font-size:14px;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
+  .sc-plan .pprice span{font-family:var(--serif);font-size:32px;font-weight:600;letter-spacing:.02em}
+  .sc-plan .pprice small{display:block;font-size:12px;color:var(--ink2)}
+  .sc-plan ul{list-style:none;display:grid;gap:8px}
+  .sc-plan li{font-size:13px;padding-left:22px;position:relative;line-height:1.6}
+  .sc-plan li::before{position:absolute;left:0;top:0;font-weight:600}
+  .sc-plan li.ok::before{content:'○';color:var(--sand-d)}
+  .sc-plan li.no{color:#9aa4a8}
+  .sc-plan li.no::before{content:'—';color:#9aa4a8}
+  .sc-plan li.opt::before{content:'＋';color:var(--ink2)}
+  .sc-opts{max-width:900px;margin:34px auto 0;background:var(--paper2);padding:22px 26px;border-radius:2px}
+  .sc-opts h3{font-size:16px;margin-bottom:8px}
+  .sc-opts ul{padding-left:20px;font-size:14px}
+
+  /* 10 faq */
+  .sc-faq{background:var(--paper2)}
+  .sc-faq-list{max-width:820px;margin:0 auto;display:grid;gap:10px}
+  .sc-faq-list details{background:var(--white);border:1px solid var(--line);border-radius:2px}
+  .sc-faq-list summary{cursor:pointer;padding:16px 48px 16px 20px;font-weight:500;color:var(--ink);position:relative;list-style:none}
+  .sc-faq-list summary::-webkit-details-marker{display:none}
+  .sc-faq-list summary::before{content:'Q.';color:var(--sand);font-family:var(--serif);margin-right:8px}
+  .sc-faq-list summary::after{content:'+';position:absolute;right:20px;top:12px;font-size:20px;color:var(--sand)}
+  .sc-faq-list details[open] summary::after{content:'−'}
+  .sc-faq-list details p{padding:0 20px 18px 46px;font-size:14.5px}
+
+  /* 11 contact */
+  .sc-contact{background:var(--ink);color:#fff}
+  .sc-contact .eyebrow{color:#e6c79a}
+  .sc-contact h2{color:#fff}
+  .sc-contact .sc-lead{color:rgba(255,255,255,.88)}
+  .sc-form{max-width:780px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;background:var(--paper);color:var(--ink2);padding:34px 32px;border-radius:2px}
+  .sc-form label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--ink);font-weight:500}
+  .sc-form .full{grid-column:1/-1}
+  .sc-form .req{display:inline-block;margin-left:8px;font-size:10.5px;background:var(--sand);color:#fff;padding:1px 6px;border-radius:2px;font-weight:400;vertical-align:1px;width:max-content}
+  .sc-form input,.sc-form select,.sc-form textarea{font:inherit;font-weight:400;padding:11px 12px;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--ink)}
+  .sc-form .hp{display:none}
+  .sc-submit{text-align:center}
+  .sc-privacy{font-size:12.5px;margin-bottom:14px}
+  .sc-privacy a{text-decoration:underline}
+  .sc-form button{border:0;font-family:inherit}
+  .sc-form button:disabled{opacity:.6}
+  .sc-msg{margin-top:14px;font-size:14px;color:var(--ink)}
+
+  /* 12 org */
+  .sc-org{padding:72px 0}
+  .sc-org h2{text-align:center;font-size:22px;margin-bottom:24px}
+  .sc-org-list{max-width:760px;margin:0 auto;border-top:1px solid var(--line)}
+  .sc-org-list div{display:grid;grid-template-columns:160px 1fr;border-bottom:1px solid var(--line);padding:12px 4px;font-size:14.5px}
+  .sc-org-list dt{color:var(--ink2)}
+  .sc-org-list dd{color:var(--ink)}
+  .sc-org-list a{text-decoration:underline}
+
+  @media(max-width:1000px){
+    .sc-steps{grid-template-columns:repeat(3,1fr)}
+    .sc-steps li:nth-child(3)::after{display:none}
+    .sc-plans{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:860px){
+    .sp{display:inline}
+    .sec-head h2{font-size:20px}
+    .sc-hero{padding:128px 0 64px}
+    .sc-sol-grid{grid-template-columns:1fr}
+    .sc-split,.sc-split.rev{grid-template-columns:1fr;gap:28px}
+    .sc-split.rev figure{order:2}
+    .sc-steps{grid-template-columns:1fr}
+    .sc-steps li::after{display:none}
+    .sc-plans{grid-template-columns:1fr}
+    .sc-form{grid-template-columns:1fr;padding:26px 20px}
+    .sc-facts div,.sc-org-list div{grid-template-columns:1fr}
+    .sc-facts dt{padding-bottom:4px}
+  }
+</style>

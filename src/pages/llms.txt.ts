@@ -43,6 +43,7 @@ export const GET: APIRoute = async () => {
   L.push(`- [居住用賃貸](${SITE}/residence/)`);
   L.push(`- [お知らせ](${SITE}/news/)`);
   L.push(`- [災害時の受け入れ](${SITE}/saigai-shien/): 被災された方の宿泊施設・賃貸物件への受け入れ`);
+  L.push(`- [ストレスチェック実施受託（グローカルソリューションズ）](${SITE}/solutions/ohs/stresscheck/): 産業医が実施者として、受検・高ストレス者の面接指導・集団分析報告書・結果説明まで一括受託。料金公開`);
   L.push('');
   return new Response(L.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

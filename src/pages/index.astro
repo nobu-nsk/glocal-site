@@ -29,7 +29,7 @@ const businesses = [
   { no: '01', title: '宿泊事業', desc: '暮らすように泊まる宿。富士河口湖・春日居温泉で、一棟貸しのプライベートな滞在を提供します。' },
   { no: '02', title: '賃貸・住まい事業', desc: '賃貸アパート・戸建ての運営、住居確保のための居住支援、空き家再生による地域活性化・移住促進。' },
   { no: '03', title: '多文化共生事業', desc: '多様な背景を持つ人々とともに暮らせる地域づくり。英語教室やウクライナ支援などに取り組みます。' },
-  { no: '04', title: '産業衛生事業', desc: '働く人の健康づくりを支援。専門的な知見から、健やかに働ける環境づくりに貢献します。' },
+  { no: '04', title: '産業衛生事業', desc: '働く人の健康づくりを支援。専門的な知見から、健やかに働ける環境づくりに貢献します。', link: '/solutions/ohs/stresscheck/', linkLabel: 'ストレスチェック受託' },
 ];
 ---
 <BaseLayout langs={['ja','en','zh']} jsonLd={[orgJsonLd(), websiteJsonLd('ja')]} title="合同会社グローカルコミューン ｜ 世界のこと、地域のこと、一緒に取り組もう。">
@@ -69,7 +69,7 @@ const businesses = [
       <div class="sec-head reveal"><div class="eyebrow">Our Business</div><h2>4つの事業</h2></div>
       <div class="biz-grid">
         {businesses.map((b) => (
-          <div class="biz reveal"><div class="no">{b.no}</div><h3>{b.title}</h3><p>{b.desc}</p></div>
+          <div class="biz reveal"><div class="no">{b.no}</div><h3>{b.title}</h3><p>{b.desc}</p>{b.link && <a class="more" href={b.link}>{b.linkLabel} →</a>}</div>
         ))}
       </div>
     </div>
@@ -166,6 +166,7 @@ const businesses = [
   .biz .no{font-family:var(--serif);font-size:13px;color:var(--sand);letter-spacing:.1em}
   .biz h3{font-size:18px;margin:10px 0 12px}
   .biz p{font-size:13px;line-height:1.85}
+  .biz .more{margin-top:14px}
 
   .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}
   .prop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
