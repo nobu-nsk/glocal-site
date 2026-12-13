@@ -25,7 +25,7 @@ const newsItems = (await getCollection('news'))
   }));
 
 const businesses = [
-  { no: '01', title: '住宿事業', desc: '在富士河口湖與春日居溫泉，提供整棟包租的私人別墅，享受「如同生活般」的住宿。' },
+  { no: '01', title: '住宿事業', desc: '在富士河口湖與春日居溫泉，提供整棟包租的私人別墅，享受「如同生活般」的住宿。', links: [{ href: '/zh/stay/', label: '查看住宿' }] },
   { no: '02', title: '租賃・住宅事業', desc: '公寓與獨棟出租、居住支援，並透過空屋再生促進地方活化與移居。' },
   { no: '03', title: '多元文化共生事業', desc: '打造多元背景的人們共同生活的地方社區，推動英語教室與烏克蘭支援等活動。' },
   { no: '04', title: '職業衛生事業', desc: '以專業知識支援工作者的健康，協助打造健康的工作環境。' },
@@ -66,7 +66,7 @@ const businesses = [
       <div class="sec-head reveal"><div class="eyebrow">Our Business</div><h2>四大事業</h2></div>
       <div class="biz-grid">
         {businesses.map((b) => (
-          <div class="biz reveal"><div class="no">{b.no}</div><h3>{b.title}</h3><p>{b.desc}</p></div>
+          <div class="biz reveal"><div class="no">{b.no}</div><h3>{b.title}</h3><p>{b.desc}</p>{b.links && <div class="biz-links">{b.links.map((l) => <a class="more" href={l.href}>{l.label} →</a>)}</div>}</div>
         ))}
       </div>
     </div>
@@ -146,6 +146,7 @@ const businesses = [
   .concept img{width:100%;height:420px;object-fit:cover;background:var(--paper2);transition:transform 1.2s ease}
   .concept .imgwrap:hover img{transform:scale(1.05)}
   .business{background:var(--paper2)}
+  .biz-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px}
   .biz-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
   .biz{background:var(--white);border:1px solid var(--line);border-radius:2px;padding:30px 24px;transition:transform .4s,box-shadow .4s}
   .biz:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(29,42,48,.09)}

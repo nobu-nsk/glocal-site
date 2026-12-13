@@ -25,7 +25,7 @@ const newsItems = (await getCollection('news'))
   }));
 
 const businesses = [
-  { no: '01', title: 'Lodging', desc: 'Whole-house stays in Fujikawaguchiko and Kasugai—private villas where you stay like you live here.' },
+  { no: '01', title: 'Lodging', desc: 'Whole-house stays in Fujikawaguchiko and Kasugai—private villas where you stay like you live here.', links: [{ href: '/en/stay/', label: 'View stays' }] },
   { no: '02', title: 'Housing & Rental', desc: 'Apartment and house rentals, housing support, and revitalizing vacant homes to welcome new residents.' },
   { no: '03', title: 'Multicultural Community', desc: 'Building a community where people of diverse backgrounds live together—through an English school and support for Ukraine.' },
   { no: '04', title: 'Occupational Health', desc: 'Supporting healthy workplaces and the wellbeing of working people with specialist expertise.' },
@@ -66,7 +66,7 @@ const businesses = [
       <div class="sec-head reveal"><div class="eyebrow">Our Business</div><h2>Four businesses</h2></div>
       <div class="biz-grid">
         {businesses.map((b) => (
-          <div class="biz reveal"><div class="no">{b.no}</div><h3>{b.title}</h3><p>{b.desc}</p></div>
+          <div class="biz reveal"><div class="no">{b.no}</div><h3>{b.title}</h3><p>{b.desc}</p>{b.links && <div class="biz-links">{b.links.map((l) => <a class="more" href={l.href}>{l.label} →</a>)}</div>}</div>
         ))}
       </div>
     </div>
@@ -146,6 +146,7 @@ const businesses = [
   .concept .imgwrap:hover img{transform:scale(1.05)}
   .business{background:var(--paper2)}
   .news{background:var(--paper2)}
+  .biz-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px}
   .biz-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
   .biz{background:var(--white);border:1px solid var(--line);border-radius:2px;padding:30px 24px;transition:transform .4s,box-shadow .4s}
   .biz:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(29,42,48,.09)}

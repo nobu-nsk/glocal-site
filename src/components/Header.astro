@@ -41,16 +41,27 @@ const homeHref = lang === 'ja' ? '/' : `${base}/`;
 <header id="hdr">
   <div class="wrap">
     <a href={homeHref} class="logo">GLOCAL COMMUNE<small>{SUB[lang]}</small></a>
-    <nav>
+    <nav id="gnav">
       {nav.map((n) => <a href={n.href}>{n.label}</a>)}
       <span class="langs">
         {langLinks.map((l) => <a href={l.href} class={l.code === lang ? 'active' : ''}>{l.label}</a>)}
       </span>
       <a href={`${base}/contact/`} class="cta">{CTA[lang]}</a>
     </nav>
-    <button class="menu-btn" aria-label="menu">☰</button>
+    <button class="menu-btn" aria-label="menu" aria-expanded="false" aria-controls="gnav">☰</button>
   </div>
 </header>
+<script>
+  const hdrEl = document.getElementById('hdr');
+  const mBtn = hdrEl?.querySelector('.menu-btn');
+  const setOpen = (open: boolean) => {
+    hdrEl?.classList.toggle('open', open);
+    mBtn?.setAttribute('aria-expanded', String(open));
+    if (mBtn) mBtn.textContent = open ? '✕' : '☰';
+  };
+  mBtn?.addEventListener('click', () => setOpen(!hdrEl?.classList.contains('open')));
+  hdrEl?.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+</script>
 <style>
   header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,box-shadow .4s,padding .4s;padding:22px 0}
   header.scrolled{background:rgba(246,242,234,.93);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line);padding:13px 0}
@@ -74,5 +85,12 @@ const homeHref = lang === 'ja' ? '/' : `${base}/`;
     nav{display:none}
     .menu-btn{display:block;color:#fff;font-size:26px;background:none;border:0;cursor:pointer}
     header.scrolled .menu-btn{color:var(--ink)}
+    header.open{background:rgba(246,242,234,.98);box-shadow:0 1px 0 var(--line)}
+    header.open .logo,header.open .menu-btn{color:var(--ink)}
+    header.open nav{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);padding:4px 24px 22px;box-shadow:0 14px 24px rgba(29,42,48,.1);max-height:calc(100vh - 70px);overflow:auto}
+    header.open nav a{color:var(--ink2);font-size:14px;padding:13px 2px;border-bottom:1px solid var(--line)}
+    header.open .langs{display:flex;gap:16px;padding:12px 2px;opacity:1}
+    header.open .langs a{border:0;padding:0}
+    header.open nav a.cta{margin-top:16px;text-align:center;border:1px solid var(--sand);color:var(--sand-d)}
   }
 </style>
