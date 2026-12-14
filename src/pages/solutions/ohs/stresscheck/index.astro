@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
-import { SITE } from '../../../../lib/seo';
+import { SITE, ORG_ID, breadcrumbJsonLd } from '../../../../lib/seo';
+import { plans, faqs, INTERVIEW_PRICE } from '../../../../data/stresscheck';
 
 // ストレスチェック受託LP（グローカルソリューションズ／労働衛生業務）
 // 本文の正本は Claude Docs「ストレスチェック受託LP 本文原稿」。文言を変えるときは両方をそろえる。
@@ -46,45 +47,51 @@ const steps = [
   { t: '結果のご説明・労基署への報告', d: 'ご説明は経営陣・衛生委員会で。報告書の作成を支援します（提出は事業者さま）', mine: true },
 ];
 
-const plans = [
-  { size: '50人以下', price: '40,000', name: 'ライト', report: '—', explain: '—' },
-  { size: '51〜99人', price: '60,000', name: 'スタンダード', report: '報告書＋総評', explain: '○' },
-  { size: '100〜149人', price: '90,000', name: 'スタンダード', report: '報告書＋総評', explain: '○' },
-  { size: '150〜199人', price: '120,000', name: 'スタンダード', report: '報告書＋総評', explain: '○' },
-];
 
-const faqs = [
-  ['すでに選任している産業医がいても依頼できますか？', 'はい。選任産業医の先生と連携して実施することもできます。'],
-  ['産業医を選任していなくても依頼できますか？', 'はい。弊社の産業医が実施者となり、労基署への報告書にも実施者として記名いただけます。'],
-  ['50人以下の事業場でも依頼できますか？', 'はい。ライトプラン（年額40,000円）をご利用ください。2028年4月から、50人未満の事業場もストレスチェックが義務になります。'],
-  ['これまで別の業者に委託していた場合、過去の結果とも比較できますか？', '電子データでいただける範囲で過去の集計結果を取り込み、比較分析します。個人ごとの結果票は、弊社に閲覧権限がないためお預かりしません。'],
-  ['従業員個人の結果は会社に届きますか？', '個人の結果はご本人の画面にだけ表示されます。会社には集団分析の結果と、面接指導後の意見書をお渡しします。'],
-  ['面接指導だけを依頼できますか？', 'はい、スポットでお受けします。繁忙期は日程調整にお時間をいただくことがあります。'],
-  ['山梨県外の事業場でも依頼できますか？', 'はい。受検・報告・面接指導はオンラインで全国に対応します。'],
-];
 
 const url = SITE + '/solutions/ohs/stresscheck/';
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'Service',
+    '@id': url + '#service',
     name: 'ストレスチェック実施受託（グローカルソリューションズ）',
+    alternateName: 'グローカルソリューションズ ストレスチェック',
     serviceType: 'ストレスチェック実施・集団分析・高ストレス者面接指導',
+    description:
+      '産業医が実施者・総括責任者として、ストレスチェックの準備・受検・高ストレス者の面接指導・集団分析報告書・経営陣への結果説明までを一括で受託するサービス。最短2週間で実施。受検・報告・面接指導はオンラインで全国対応、山梨県内は対面も可。',
     url,
-    areaServed: 'JP',
+    areaServed: { '@type': 'Country', name: 'JP' },
+    audience: { '@type': 'BusinessAudience', name: '企業・事業場の人事労務・衛生管理のご担当者' },
+    // サイト全体の会社情報（トップページの Organization）と同じ @id で結び、同一の会社だと分かるようにする
     provider: {
       '@type': 'Organization',
+      '@id': ORG_ID,
       name: '合同会社グローカルコミューン',
       email: MAIL,
       address: { '@type': 'PostalAddress', postalCode: '400-0073', addressRegion: '山梨県', addressLocality: '甲府市', streetAddress: '湯村1丁目1-16', addressCountry: 'JP' },
+      employee: {
+        '@type': 'Person',
+        name: '錦織信幸',
+        jobTitle: 'グローカルソリューションズ代表・総括責任者（産業医）',
+        description: '医師・医学博士／日本医師会認定産業医',
+        worksFor: { '@id': ORG_ID },
+      },
     },
-    offers: plans.map((p) => ({ '@type': 'Offer', name: `${p.name}（${p.size}）`, price: p.price.replace(',', ''), priceCurrency: 'JPY', description: '年額・税別' })),
+    offers: [
+      ...plans.map((p) => ({ '@type': 'Offer', name: `${p.name}プラン（受検対象者 ${p.size}）`, price: p.price.replace(',', ''), priceCurrency: 'JPY', description: '年額・税別' })),
+      { '@type': 'Offer', name: '高ストレス者の面接指導（1件）', price: String(INTERVIEW_PRICE), priceCurrency: 'JPY', description: '税別・意見書を含む。実施した件数分のみ' },
+    ],
   },
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   },
+  breadcrumbJsonLd([
+    { name: 'ホーム', path: '/' },
+    { name: 'ストレスチェック実施受託', path: '/solutions/ohs/stresscheck/' },
+  ]),
 ];
 ---
 <BaseLayout

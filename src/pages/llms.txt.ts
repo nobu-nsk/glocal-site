@@ -3,6 +3,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../lib/seo';
+import { plans, faqs, INTERVIEW_PRICE } from '../data/stresscheck';
 
 export const GET: APIRoute = async () => {
   const props = (await getCollection('properties')).sort((a, b) => a.data.order - b.data.order);
@@ -37,13 +38,23 @@ export const GET: APIRoute = async () => {
     for (const p of rentals) L.push(`- [${p.data.title}](${SITE}/properties/${p.id}/): ${p.data.seoDescription || p.data.summary}`);
     L.push('');
   }
+  // 産業衛生（法人向け）。料金・FAQは src/data/stresscheck.ts から。
+  L.push('## 産業衛生（法人向け）: ストレスチェック実施受託「グローカルソリューションズ」', '');
+  L.push(`[サービスページ](${SITE}/solutions/ohs/stresscheck/)`, '');
+  L.push('産業医が実施者・総括責任者として、ストレスチェックの準備・受検・高ストレス者の面接指導・集団分析報告書・経営陣への結果説明までを一括で受託する。最短2週間で実施、結果の説明まで最短4週間（標準2か月）。受検・報告・面接指導はオンラインで全国対応、山梨県内は対面も可。産業医の選任・未選任を問わず依頼できる。', '');
+  L.push('- 総括責任者: 錦織信幸（医師・医学博士／日本医師会認定産業医）');
+  L.push('- 料金（年額・税別）: ' + plans.map((p) => `${p.name}・受検対象者${p.size} ${p.price}円`).join('／') + '。200人以上・複数事業場は個別見積り');
+  L.push(`- 高ストレス者の面接指導: 1件${INTERVIEW_PRICE.toLocaleString('ja-JP')}円（税別・意見書を含む）。対面またはオンライン`);
+  L.push('- お問い合わせ: sangyoi@glocal-commune.com');
+  L.push('', '### よくある質問', '');
+  for (const [q, a] of faqs) L.push(`- Q: ${q} A: ${a}`);
+  L.push('');
   L.push('## 一覧・その他', '');
   L.push(`- [宿泊施設一覧](${SITE}/stay/)`);
   L.push(`- [リゾート賃貸](${SITE}/resort-rental/): 二拠点生活・移住準備・長期滞在向け`);
   L.push(`- [居住用賃貸](${SITE}/residence/)`);
   L.push(`- [お知らせ](${SITE}/news/)`);
   L.push(`- [災害時の受け入れ](${SITE}/saigai-shien/): 被災された方の宿泊施設・賃貸物件への受け入れ`);
-  L.push(`- [ストレスチェック実施受託（グローカルソリューションズ）](${SITE}/solutions/ohs/stresscheck/): 産業医が実施者として、受検・高ストレス者の面接指導・集団分析報告書・結果説明まで一括受託。料金公開`);
   L.push('');
   return new Response(L.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };
